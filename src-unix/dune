@@ -1,10 +1,20 @@
+(rule
+  (with-stdout-to c_flags.cc (echo "(-Wall -Wextra -O3)")))
+
+(rule
+  (with-stdout-to c_flags.msvc (echo "(/W2)")))
+
 (library
   (public_name notty.unix)
   (synopsis "Notty Unix IO")
   (name notty_unix)
   (wrapped false)
-  (c_names winsize)
-  (c_flags (-Wall -Wextra -O3))
+  (foreign_stubs
+    (language c)
+    (names winsize)
+    (flags
+      :standard
+      (:include c_flags.%{ocaml-config:ccomp_type})))
   (optional)
   (libraries notty unix))
 
